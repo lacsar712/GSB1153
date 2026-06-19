@@ -36,6 +36,10 @@
           <el-icon><TrendCharts /></el-icon>
           <span>统计分析</span>
         </el-menu-item>
+        <el-menu-item index="/budgets">
+          <el-icon><Money /></el-icon>
+          <span>预算管理</span>
+        </el-menu-item>
       </el-menu>
     </el-aside>
     
@@ -113,6 +117,7 @@ const pageTitles = {
   '/accounts': '账户管理',
   '/transactions': '收支明细',
   '/statistics': '统计分析',
+  '/budgets': '预算管理',
   '/profile': '个人中心'
 }
 
