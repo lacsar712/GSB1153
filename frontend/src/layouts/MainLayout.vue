@@ -32,6 +32,10 @@
           <el-icon><Document /></el-icon>
           <span>收支明细</span>
         </el-menu-item>
+        <el-menu-item index="/budgets">
+          <el-icon><PieChart /></el-icon>
+          <span>月度预算</span>
+        </el-menu-item>
         <el-menu-item index="/statistics">
           <el-icon><TrendCharts /></el-icon>
           <span>统计分析</span>
@@ -112,6 +116,7 @@ const pageTitles = {
   '/categories': '账户分类',
   '/accounts': '账户管理',
   '/transactions': '收支明细',
+  '/budgets': '月度预算',
   '/statistics': '统计分析',
   '/profile': '个人中心'
 }
