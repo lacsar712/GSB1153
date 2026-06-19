@@ -69,6 +69,20 @@ CREATE TABLE IF NOT EXISTS transactions (
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- 月度分类预算表
+CREATE TABLE IF NOT EXISTS budgets (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    user_id BIGINT NOT NULL COMMENT '用户ID',
+    category_id BIGINT NOT NULL COMMENT '账户分类ID',
+    budget_month VARCHAR(7) NOT NULL COMMENT '预算月份(YYYY-MM)',
+    amount_usd DECIMAL(18,2) NOT NULL COMMENT '预算上限(美元)',
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    UNIQUE KEY uk_user_category_month (user_id, category_id, budget_month),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (category_id) REFERENCES account_categories(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 -- 创建索引
 CREATE INDEX idx_accounts_user ON accounts(user_id);
 CREATE INDEX idx_accounts_category ON accounts(category_id);
@@ -76,6 +90,7 @@ CREATE INDEX idx_transactions_account ON transactions(account_id);
 CREATE INDEX idx_transactions_user ON transactions(user_id);
 CREATE INDEX idx_transactions_date ON transactions(transaction_date);
 CREATE INDEX idx_transactions_type ON transactions(type);
+CREATE INDEX idx_budgets_user_month ON budgets(user_id, budget_month);
 
 -- 插入管理员用户 (密码: 123456，BCrypt加密)
 INSERT INTO users (username, password, nickname, email, role, status) VALUES
